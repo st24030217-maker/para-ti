@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invitación para mi Andrea</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: #f9f5f0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem 1rem;
+      }
+
+      .card {
+        background: #ffffff;
+        border: 1px solid #e8ddd4;
+        border-radius: 20px;
+        max-width: 380px;
+        width: 100%;
+        overflow: hidden;
+      }
+
+      /* música */
+      .music-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.75rem 1.2rem;
+        border-bottom: 1px solid #f0e8e0;
+        gap: 12px;
+      }
+      .music-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .music-title {
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: #c0714a;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .music-sub {
+        font-size: 0.7rem;
+        color: #c8bdb6;
+        margin-top: 1px;
+      }
+
+      .music-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .music-bars {
+        display: flex;
+        align-items: flex-end;
+        gap: 2px;
+        height: 16px;
+      }
+      .bar {
+        width: 2px;
+        background: #c0714a;
+        border-radius: 2px;
+        animation: bounce 0.9s ease-in-out infinite;
+      }
+      .bar:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .bar:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+      .bar.paused {
+        animation-play-state: paused;
+        height: 3px !important;
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          height: 3px;
+        }
+        50% {
+          height: 14px;
+        }
+      }
+
+      .music-btn {
+        background: none;
+        border: 1px solid #e8ddd4;
+        border-radius: 50%;
+        width: 28px;
+        height: 28px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #c0714a;
+        transition: background 0.15s;
+      }
+      .music-btn:hover {
+        background: #fdf5f0;
+      }
+      .music-btn svg {
+        width: 10px;
+        height: 10px;
+        fill: #c0714a;
+      }
+
+      /* pasos */
+      .step {
+        display: none;
+        padding: 2.2rem 1.8rem;
+        text-align: center;
+        animation: fadeUp 0.4s ease;
+      }
+      .step.active {
+        display: block;
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* puntos de progreso */
+      .progress {
+        display: flex;
+        justify-content: center;
+        gap: 5px;
+        margin-bottom: 1.8rem;
+      }
+      .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #ede5df;
+        transition: background 0.3s;
+      }
+      .dot.on {
+        background: #c0714a;
+      }
+
+      /* tipografía */
+      .label {
+        font-size: 0.7rem;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #c8bdb6;
+        margin-bottom: 0.6rem;
+      }
+      .heading {
+        font-family: "Pacifico", cursive;
+        font-size: 2rem;
+        color: #2a2220;
+        line-height: 1.2;
+        margin-bottom: 1.2rem;
+      }
+      .body-text {
+        font-size: 0.93rem;
+        font-weight: 300;
+        color: #6b5e58;
+        line-height: 1.9;
+        margin-bottom: 1.4rem;
+      }
+      .body-text strong {
+        color: #2a2220;
+        font-weight: 500;
+      }
+      .accent {
+        color: #c0714a;
+        font-weight: 500;
+      }
+
+      /* divisor */
+      .divider {
+        border: none;
+        border-top: 1px solid #f0e8e0;
+        margin: 1.2rem 0;
+      }
+
+      /* detalles */
+      .detail-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0.7rem 0;
+        border-bottom: 1px solid #f9f5f2;
+        text-align: left;
+      }
+      .detail-row:last-child {
+        border-bottom: none;
+      }
+      .d-icon {
+        width: 32px;
+        height: 32px;
+        border: 1px solid #ede5df;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .d-icon svg {
+        width: 14px;
+        height: 14px;
+        stroke: #c0714a;
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .d-label {
+        font-size: 0.72rem;
+        color: #c8bdb6;
+      }
+      .d-val {
+        font-size: 0.88rem;
+        color: #2a2220;
+        font-weight: 400;
+      }
+
+      /* botones */
+      .btn {
+        font-family: "Poppins", sans-serif;
+        font-size: 0.85rem;
+        font-weight: 500;
+        padding: 10px 24px;
+        border-radius: 50px;
+        border: none;
+        cursor: pointer;
+        transition:
+          transform 0.15s,
+          background 0.15s;
+        letter-spacing: 0.02em;
+      }
+      .btn:active {
+        transform: scale(0.96);
+      }
+      .btn-primary {
+        background: #c0714a;
+        color: #fff;
+      }
+      .btn-primary:hover {
+        background: #a85e3b;
+      }
+      .btn-ghost {
+        background: transparent;
+        color: #c0714a;
+        border: 1px solid #e8ddd4;
+      }
+      .btn-ghost:hover {
+        background: #fdf5f0;
+      }
+
+      /* opciones finales */
+      .choice-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin: 1.2rem 0;
+      }
+      .choice-card {
+        border: 1px solid #e8ddd4;
+        border-radius: 12px;
+        padding: 1rem 0.6rem;
+        cursor: pointer;
+        transition:
+          border-color 0.2s,
+          transform 0.15s;
+      }
+      .choice-card:hover {
+        border-color: #c0714a;
+        transform: translateY(-2px);
+      }
+      .c-label {
+        font-size: 0.82rem;
+        color: #6b5e58;
+        margin-top: 6px;
+        line-height: 1.4;
+      }
+      .c-icon svg {
+        width: 22px;
+        height: 22px;
+        stroke: #c0714a;
+        fill: none;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .footnote {
+        font-size: 0.72rem;
+        color: #c8bdb6;
+        margin-top: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <!-- barra música -->
+      <div class="music-bar">
+        <div class="music-info">
+          <div class="music-title" id="song-title">De: gael</div>
+          <div class="music-sub">para: Andrea</div>
+        </div>
+        <div class="music-right">
+          <div class="music-bars">
+            <div class="bar paused" id="b1"></div>
+            <div class="bar paused" id="b2"></div>
+            <div class="bar paused" id="b3"></div>
+          </div>
+          <button
+            class="music-btn"
+            onclick="toggleMusic()"
+            id="music-btn"
+            aria-label="Play"
+          >
+            <!-- ícono play -->
+            <svg id="icon-play" viewBox="0 0 24 24">
+              <polygon points="5,3 19,12 5,21" />
+            </svg>
+            <!-- ícono pause (oculto) -->
+            <svg id="icon-pause" viewBox="0 0 24 24" style="display: none">
+              <rect x="6" y="4" width="4" height="16" rx="1" />
+              <rect x="14" y="4" width="4" height="16" rx="1" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <audio id="audio" loop>
+        <!-- Cambia src por la ruta de tu canción -->
+        <source src="musica2.mp3" type="audio/mpeg" />
+      </audio>
+
+      <!-- paso 1 -->
+      <div class="step active" id="s0">
+        <div class="progress">
+          <div class="dot on"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+        <div class="label">Para ti</div>
+        <div class="heading">Holaa, Andrea</div>
+        <div class="body-text">
+          la verdad estos dias contigo y saliendo me gustan mucho, me gusta
+          conocerte y estar para ti.
+        </div>
+        <button class="btn btn-primary" onclick="go(1)">Abrir mensaje</button>
+      </div>
+
+      <!-- paso 2 -->
+      <div class="step" id="s1">
+        <div class="progress">
+          <div class="dot on"></div>
+          <div class="dot on"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+        <div class="label">La pregunta</div>
+        <div class="heading"></div>
+        <div class="body-text">
+          <strong>¿Quisieras salir conmigo este sabado?</strong><br /><br />
+          .<br />
+          quiero seguir conociendote y construir recuerdos juntos y compartir
+          nuestras cosas favoritas.
+        </div>
+        <button class="btn btn-primary" onclick="go(2)">Hay mas</button>
+      </div>
+
+      <!-- paso 3 -->
+      <div class="step" id="s2">
+        <div class="progress">
+          <div class="dot on"></div>
+          <div class="dot on"></div>
+          <div class="dot on"></div>
+          <div class="dot"></div>
+        </div>
+        <div class="label">El plan</div>
+        <div class="heading">Los detalles</div>
+
+        <div class="detail-row">
+          <div class="d-icon">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+          </div>
+          <div>
+            <div class="d-label">Cuando</div>
+            <div class="d-val">Este sabado</div>
+          </div>
+        </div>
+
+        <div class="detail-row">
+          <div class="d-icon">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"
+              />
+              <circle cx="12" cy="9" r="2.5" />
+            </svg>
+          </div>
+          <div>
+            <div class="d-label">Donde</div>
+            <div class="d-val">obviamente es sorpresa</div>
+          </div>
+        </div>
+
+        <div class="detail-row">
+          <div class="d-icon">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M8 3v2M16 3v2M3 9h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"
+              />
+            </svg>
+          </div>
+          <div>
+            <div class="d-label">que necesito?</div>
+            <div class="d-val">que solo te pongas guapa</div>
+          </div>
+        </div>
+
+        <div class="detail-row">
+          <div class="d-icon">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+              />
+            </svg>
+          </div>
+          <div>
+            <div class="d-label">Por que?</div>
+            <div class="d-val">Tu sonrisa y tus ojos tienen la culpa</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 1.4rem">
+          <button class="btn btn-primary" onclick="go(3)">
+            Ver la pregunta final
+          </button>
+        </div>
+      </div>
+
+      <!-- paso 4 -->
+      <div class="step" id="s3">
+        <div class="progress">
+          <div class="dot on"></div>
+          <div class="dot on"></div>
+          <div class="dot on"></div>
+          <div class="dot on"></div>
+        </div>
+        <div class="label">La decision</div>
+        <div class="heading">Que dices?</div>
+        <div class="body-text">
+          Sin presion — aunque ya sabes que va a ser divertido.
+        </div>
+
+        <div class="choice-grid">
+          <div class="choice-card" onclick="responder(true)">
+            <div class="c-icon">
+              <svg viewBox="0 0 24 24">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </div>
+            <div class="c-label">Si, va para este sabado</div>
+          </div>
+          <div class="choice-card" onclick="responder(false)">
+            <div class="c-icon">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+            </div>
+            <div class="c-label">Lo tengo que pensar</div>
+          </div>
+        </div>
+        <div class="footnote">echale coco</div>
+      </div>
+
+      <!-- paso final -->
+      <div class="step" id="s4">
+        <div class="progress">
+          <div class="dot on"></div>
+          <div class="dot on"></div>
+          <div class="dot on"></div>
+          <div class="dot on"></div>
+        </div>
+        <div class="label" id="final-label">Respuesta</div>
+        <div class="heading" id="final-title">Lo sabia</div>
+        <div class="body-text" id="final-msg">paso por ti a las 7.</div>
+        <button class="btn btn-ghost" onclick="go(0)">Volver al inicio</button>
+      </div>
+    </div>
+
+    <script>
+      function go(n) {
+        document
+          .querySelectorAll(".step")
+          .forEach((s) => s.classList.remove("active"));
+        document.getElementById("s" + n).classList.add("active");
+      }
+
+      function responder(si) {
+        if (si) {
+          document.getElementById("final-label").textContent = "Perfecto";
+          document.getElementById("final-title").textContent = "Lo sabia";
+          document.getElementById("final-msg").textContent =
+            "paso por ti a las 7.";
+        } else {
+          document.getElementById("final-label").textContent = "Sin presion";
+          document.getElementById("final-title").textContent = "Te espero";
+          document.getElementById("final-msg").textContent =
+            "Tomalo con calma. Cuando quieras, aqui estoy.";
+        }
+        go(4);
+      }
+
+      // música
+      const audio = document.getElementById("audio");
+      const bars = [
+        document.getElementById("b1"),
+        document.getElementById("b2"),
+        document.getElementById("b3"),
+      ];
+      const iPlay = document.getElementById("icon-play");
+      const iPause = document.getElementById("icon-pause");
+      let playing = false;
+
+      function toggleMusic() {
+        if (playing) {
+          audio.pause();
+          iPlay.style.display = "";
+          iPause.style.display = "none";
+          bars.forEach((b) => b.classList.add("paused"));
+        } else {
+          audio.play().catch((e) => console.warn("Audio bloqueado:", e));
+          iPlay.style.display = "none";
+          iPause.style.display = "";
+          bars.forEach((b) => b.classList.remove("paused"));
+        }
+        playing = !playing;
+      }
+
+      // Cambia este texto por el nombre de tu cancion
+      document.getElementById("song-title").textContent = "de: gael";
+    </script>
+  </body>
+</html>
